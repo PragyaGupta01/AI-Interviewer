@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Interviewer | Interview workspace</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui;color:#0f172a;background:#f8fafc}*{box-sizing:border-box}
+body{margin:0}.wrap{max-width:1040px;margin:auto;padding:24px 20px}.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}
+.brand{font-weight:800;font-size:18px;color:inherit;text-decoration:none}.nav-context{color:#738099;font-size:13px;font-weight:650}
+.account{position:relative;display:flex;align-items:center;gap:9px}.account-trigger{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 7px;background:#fff;color:#26324a;border:1px solid #e2e7f0;border-radius:12px;box-shadow:none}
+.account-trigger:hover{background:#f9faff}.account-avatar{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:#e8edff;color:#3549b8;font-size:13px;font-weight:800}
+.account-text{text-align:left}.account-text strong,.account-text small{display:block}.account-text small{color:#64748b;font-size:11px;font-weight:500;margin-top:2px}.account-text small.demo-mode{color:#1d4ed8;font-weight:800;letter-spacing:.04em}
+.account-menu{position:absolute;z-index:5;right:0;top:calc(100% + 8px);width:210px;padding:10px;border:1px solid #e2e7f0;border-radius:13px;background:#fff;box-shadow:0 12px 30px #17233c1a}
+.account-menu[hidden]{display:none}.account-email{overflow:hidden;padding:7px 8px;color:#738099;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.account-menu button{width:100%;margin-top:5px;text-align:left;background:#f4f6fb;color:#26324a}
+.hero{padding:32px 0 24px}.eyebrow{color:#2563eb;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.05;max-width:720px;margin:12px 0}
+.sub{color:#64708a;max-width:650px;line-height:1.6}.panel{background:white;border:1px solid #e5e9f2;border-radius:18px;padding:24px;margin:22px 0;box-shadow:0 10px 35px #26355b0a}
+label{display:block;font-weight:650;margin:16px 0 8px}input[type=text],textarea{width:100%;border:1px solid #d8deeb;border-radius:10px;padding:12px;font:inherit;background:#fff}
+textarea{min-height:115px;resize:vertical}input[type=file]{width:100%;padding:12px;background:#f8f9fc;border-radius:10px}
+button{border:0;border-radius:10px;background:#2563eb;color:white;padding:12px 19px;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:#edf0fa;color:#28365f}button:disabled{opacity:.55;cursor:wait}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.stat{background:#f7f8fc;border-radius:12px;padding:16px}.stat b{display:block;font-size:25px;margin-top:5px}
+.skill{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #edf0f5}.muted{color:#738099;font-size:13px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.focus-item{background:#f7f8fc;border:1px solid #e8ebf3;border-radius:12px;padding:14px;margin:10px 0}.focus-item b{color:#1d4ed8}.method{background:#f7f8fc;border-left:3px solid #2563eb;padding:12px 14px;border-radius:6px;line-height:1.55}
+#err{color:#b42318;white-space:pre-wrap}#room[hidden],#analysis[hidden],#setup[hidden],#out[hidden]{display:none}
+.question{font-size:23px;font-weight:750;line-height:1.35}.footer{color:#8992a5;font-size:12px;margin-top:30px}
+.interviewer{display:flex;align-items:center;gap:11px;margin:0 0 18px;padding:12px;border:1px solid #e7ebf3;border-radius:14px;background:#fafbff}
+.priya-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;overflow:hidden;background:#dce7ff}
+.priya-name{font-weight:760}.priya-role{color:#738099;font-size:12px;margin-top:3px}
+.typing{margin-left:auto;color:#5366bd;font-size:12px;font-weight:650}.typing[hidden]{display:none}
+.typing-dots{display:inline-flex;gap:3px;margin-left:4px;vertical-align:middle}.typing-dots i{width:4px;height:4px;border-radius:50%;background:#5366bd;animation:pulse 1s infinite alternate}
+.typing-dots i:nth-child(2){animation-delay:.2s}.typing-dots i:nth-child(3){animation-delay:.4s}
+@keyframes pulse{to{opacity:.25;transform:translateY(-2px)}}
+@media(max-width:600px){.wrap{padding:16px 14px}.panel{padding:17px}.nav{margin-bottom:20px}.nav-context{display:none}.account-text{display:none}.account-trigger{padding:6px}.question{font-size:20px}}
+</style></head><body><main class="wrap">
+<header class="nav"><a class="brand" href="/">◈ AI Interviewer</a><span class="nav-context">Interview workspace</span><div class="account">
+<button id="accountToggle" class="account-trigger" type="button" aria-expanded="false" aria-controls="accountMenu"><span id="accountAvatar" class="account-avatar">A</span><span class="account-text"><strong id="accountName">Account</strong><small id="accountMode">Member</small></span><span aria-hidden="true">⌄</span></button>
+<div id="accountMenu" class="account-menu" hidden><div id="accountEmail" class="account-email"></div><button id="logoutButton" type="button" onclick="logout()">Log out</button></div></div></header>
+<section class="hero"><div class="eyebrow">Practice with purpose</div><h1>Practice smarter.<br>Interview adaptively.</h1>
+<p class="sub">A personalized mock interview built around your resume and target role. Get a skill-gap analysis, adaptive technical questions and actionable feedback.</p></section>
+<section id="setup" class="panel">
+<h2>Build your interview</h2><label for="name">Your name</label><input id="name" type="text" maxlength="80" placeholder="e.g. Aarav">
+<label for="role">Target job title</label><input id="role" type="text" maxlength="120" placeholder="e.g. Python Developer">
+<label for="file">Upload resume (PDF, DOCX or TXT)</label><input type="file" id="file" accept=".pdf,.docx,.txt">
+<label for="resume">Or paste resume text</label><textarea id="resume" placeholder="Paste your resume text here..."></textarea>
+<label for="job">Optional job description</label><textarea id="job" placeholder="Paste a specific job description for a more accurate role match. Leave blank to use a generalized role profile."></textarea>
+<p class="muted">Your resume and job data are treated as untrusted input. A job-title-only profile is an estimate, not a specific employer's requirements.</p>
+<div class="actions"><button id="analyzeBtn" onclick="analyze()">Analyze my fit</button></div></section>
+<section id="analysis" class="panel" hidden><div class="eyebrow">Your personalized analysis</div><h2 id="roleTitle">Role analysis</h2><p class="muted" id="source"></p>
+<h3>Resume overview</h3><div id="profile"></div><h3>Overall resume match</h3><div class="grid" id="stats"></div><p class="method muted" id="method"></p>
+<h3>Skill match</h3><div id="skills"></div><h3>Skills to focus</h3><div id="focus"></div><h3>Recommendations</h3><div id="recommendations"></div>
+<div class="actions"><button onclick="begin()">Start text interview</button><button id="videoBtn" onclick="startVideo()">Start video interview</button><button class="secondary" onclick="resetAll()">Start over</button></div><p class="muted" id="videoNote"></p></section>
+<section id="video" class="panel" hidden><h2>Video interview</h2><p class="muted">Allow camera and microphone. Your speech is processed by Beyond Presence. End the call, then get your score.</p>
+<iframe id="frame" title="AI interviewer avatar" allow="camera; microphone; autoplay; fullscreen" style="width:100%;height:520px;border:0;border-radius:12px"></iframe>
+<div class="actions"><button id="finishBtn" onclick="finishVideo()">Get my score</button><button class="secondary" onclick="toText()">Switch to text</button><button class="secondary" onclick="wipe()">Delete session</button></div></section>
+<section id="room" class="panel" hidden>
+<div class="interviewer">
+<div class="priya-avatar" role="img" aria-label="Priya, your AI interviewer">
+<svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#dce7ff"/><path d="M12 62c1.7-11.4 8.3-17.2 20-17.2S50.3 50.6 52 62" fill="#3549b8"/><path d="M23 45.4 32 53l9-7.6-2-6.7H25z" fill="#f3bd9e"/><path d="M18.5 29.8c0-11.3 5.2-18.2 13.8-18.2 9.3 0 14.2 7.5 14.2 18.2 0 9.4-5.8 15.8-14.4 15.8-8.1 0-13.6-6.4-13.6-15.8" fill="#f4c7a8"/><path d="M17.9 28c-.7-11.6 5-18.6 14.6-18.6 9.2 0 14.7 6.4 14.2 18-2.7-1.6-4.4-4.4-5-8.3-4.8 3.2-12 5.1-20.2 5.1-.4 1.5-1.5 2.8-3.6 3.8" fill="#27304c"/><path d="M25 31.7h.1m13.7 0h.1" stroke="#573d3a" stroke-width="2.6" stroke-linecap="round"/><path d="M28 38c2.2 1.7 5.8 1.7 8 0" fill="none" stroke="#ad655c" stroke-width="1.7" stroke-linecap="round"/><path d="m24 48-5 4 4 10h18l4-10-5-4-8 6z" fill="#fff"/><path d="m32 54 4 8h-8z" fill="#8294e8"/></svg>
+</div>
+<div><div class="priya-name">Priya</div><div class="priya-role">AI Interviewer</div></div>
+<div id="typingIndicator" class="typing" role="status" aria-live="polite" hidden>Priya is typing<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+</div>
+<div class="eyebrow" id="qmeta">Interview question</div><div class="question" id="q"></div><p class="muted" id="why"></p>
+<label for="answer">Your answer</label><textarea id="answer" placeholder="Explain your approach, reasoning and practical experience..."></textarea>
+<div class="actions"><button id="send" onclick="reply()">Submit answer</button><button class="secondary" onclick="wipe()">Delete session</button></div></section>
+<section id="out" class="panel" hidden><h2>Interview report</h2><div id="report"></div></section>
+<p id="err" role="alert"></p><p class="footer">Prototype note: LLM and semantic retrieval are optional. Without configured services, deterministic fallback mode remains available.</p>
+</main><script>
+let sid,latest;const $=id=>document.getElementById(id);
+async function api(path,body){$('err').textContent='';const r=await fetch(path,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(r.status===401){sessionStorage.removeItem('interviewSession');window.location.assign('/login?expired=1')}if(!r.ok){$('err').textContent=d.error||'Request failed';throw Error(d.error||'Request failed')}return d}
+async function payload(){const f=$('file').files[0],b={name:$('name').value.trim(),resume:$('resume').value,role:$('role').value.trim(),job:$('job').value};
+if(f)b.filename=f.name,b.data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+if(!b.name)throw Error('Enter your name.');
+if(!b.data&&!b.resume.trim())throw Error('Upload a resume or paste its text.');
+if(!b.role&&!b.job.trim())throw Error('Enter a target job title or provide a job description.');
+return b}
+async function analyze(){const btn=$('analyzeBtn');btn.disabled=true;try{latest=await api('/api/analyze',await payload());sid=latest.session;sessionStorage.setItem('interviewSession',sid);renderAnalysis(latest);$('analysis').hidden=false;$('setup').hidden=true}catch(e){$('err').textContent=e.message}finally{btn.disabled=false}}
+function renderAnalysis(d){$('videoBtn').disabled=!d.video_available;$('videoNote').textContent=d.video_available?'':'Video mode needs BEY_API_KEY and BEY_AVATAR_ID in .env. Text mode works without them.';
+$('profile').innerHTML=Object.entries(d.profile).map(([k,v])=>`<p><b>${esc(k)}</b><br><span class="muted">${v.length?v.map(esc).join('<br>'):'Not detected'}</span></p>`).join('');$('roleTitle').textContent=d.gap.title||'Role analysis';
+const source=d.job_source==='user-provided job description'?'User-provided job description':d.job_source==='LLM-generated generalized role profile'?'Generalized AI-generated role profile (not verified employer requirements)':'Generalized role template (not verified employer requirements)';
+$('source').textContent='Profile source: '+source+'. Resume match measures evidence found in the resume; it is not interview performance or a hiring prediction.';
+$('stats').innerHTML=`<div class="stat"><span class="muted">Resume match</span><b>${d.gap.technical_fit}%</b></div><div class="stat"><span class="muted">Required skills</span><b>${d.gap.required_skill_count}</b></div><div class="stat"><span class="muted">Matched skills</span><b>${d.gap.matched_skill_count}</b></div><div class="stat"><span class="muted">Missing skills</span><b>${d.gap.missing_skill_count}</b></div>`;
+$('method').textContent=d.gap.explanation;
+$('skills').innerHTML=d.gap.items.map(x=>{const evidence=x.evidence_items.map(e=>`<li><small class="muted">${esc(e.source)}${e.project?` · ${esc(e.project)}`:''} · ${esc(e.strength)}: ${esc(e.text)}</small></li>`).join('');const state=x.detected?`Detected · ${x.evidence_strength}`:'Not detected';return `<div class="skill"><span><b>${esc(x.skill)}</b> <span class="muted">· Importance: ${esc(x.importance)}</span>${evidence?`<ul>${evidence}</ul>`:`<br><small class="muted">No supporting evidence detected</small>`}<br><small class="muted">${esc(x.reason)}</small></span><b>${esc(state)}<br><small class="muted">Evidence ${Math.round((x.confidence||0)*100)}% · Match ${x.match_percentage}%</small></b></div>`}).join('')||'<p class="muted">No role skills were identified.</p>';
+$('focus').innerHTML=d.gap.skills_to_focus.map((x,i)=>`<div class="focus-item"><b>${i+1}. ${esc(x.skill)} · ${esc(x.importance)} priority</b><p class="muted">${esc(x.reason)}</p><p><b>Suggested improvement:</b> ${esc(x.recommendation)}</p></div>`).join('')||'<p class="muted">No priority gaps detected from the current profile.</p>';
+const rec=d.gap.recommendations;$('recommendations').innerHTML=`<p><b>Recommended project:</b> ${esc(rec.recommended_project)}</p><p><b>Technologies to learn:</b> ${rec.technologies_to_learn.map(esc).join(', ')||'None identified'}</p><ol>${rec.next_steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`}
+async function begin(){latest=await api('/api/begin',{session:sid});$('analysis').hidden=true;await show(latest)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function show(d){latest=d;const q=d.question;if(q){const currentSession=d.session;$('room').hidden=false;$('out').hidden=true;$('qmeta').textContent=`QUESTION ${d.number} of ${d.total} · ${q.skill} · ${q.difficulty}`;$('q').textContent='';$('q').hidden=true;$('why').textContent='';$('answer').value='';$('send').disabled=true;$('typingIndicator').hidden=false;await new Promise(resolve=>window.setTimeout(resolve,1350));if(sid!==currentSession)return;$('typingIndicator').hidden=true;$('q').textContent=q.question;$('q').hidden=false;$('why').textContent='Why this question? '+q.why;$('send').disabled=false;$('answer').focus()}else{$('typingIndicator').hidden=true;$('room').hidden=true;renderReport(d);$('out').hidden=false}}
+async function reply(){const b=$('send');b.disabled=true;try{await show(await api('/api/answer',{session:sid,answer:$('answer').value}))}finally{b.disabled=false}}
+function renderReport(d){const r=d.report;const band=r.overall>=90?'Excellent':r.overall>=75?'Good':r.overall>=60?'Developing':r.overall>=40?'Needs practice':'Early stage';
+$('report').innerHTML=`<p><b>${esc(d.name)}</b> · ${esc(d.role)} · ${esc(d.mode)} interview · ${esc(d.date)}<br>${band}${r.partial?' · PARTIAL interview (not all questions answered)':''}</p><h3>Rubric breakdown</h3>${Object.entries(r.dimensions).map(([k,v])=>`<div class="skill"><span>${esc(k)}</span><b>${v}/10</b></div>`).join('')}<p><b>Strengths:</b> ${r.strengths.map(esc).join(', ')||'None yet'}<br><b>Improve:</b> ${r.improvements.map(esc).join(', ')||'None'}</p><div class="grid"><div class="stat">Technical<b>${r.technical}/100</b></div><div class="stat">Communication<b>${r.communication}/100</b></div><div class="stat">Overall readiness<b>${r.overall}/100</b></div></div><h3>Skill performance</h3>${Object.entries(r.skills).map(([k,v])=>`<div class="skill"><span>${esc(k)}</span><b>${v}/10</b></div>`).join('')}<h3>Personalized roadmap</h3>${r.roadmap.map(x=>`<p><b>Week ${x.week}: ${esc(x.topic)}</b><br><span class="muted">${esc(x.why)} · ${esc(x.practice)}</span></p>`).join('')}<h3>Answer feedback</h3>${r.questions.map(x=>`<p><b>${esc(x.skill)} · ${x.score}/10</b> <span class="muted">(${esc(x.evaluation_source||'fallback')})</span><br>${esc(x.feedback||('Concepts to improve: '+(x.missing||[]).join(', ')))}</p>`).join('')}<p class="muted">Security events recorded: ${d.security.events.length}. Scores are practice feedback, not a hiring decision.</p><div class="actions"><button onclick="download()">Download report</button><button onclick="resetAll()">New interview</button></div>`}
+async function startVideo(){const b=$('videoBtn');b.disabled=true;try{const d=await api('/api/video/start',{session:sid});$('frame').src=d.url;$('analysis').hidden=true;$('video').hidden=false}catch(e){$('err').textContent=e.message}finally{b.disabled=false}}
+async function finishVideo(){const b=$('finishBtn');b.disabled=true;try{const d=await api('/api/video/finish',{session:sid});closeVideo();$('analysis').hidden=true;await show(d)}catch(e){$('err').textContent=e.message}finally{b.disabled=false}}
+function closeVideo(){$('frame').src='about:blank';$('video').hidden=true}
+async function toText(){closeVideo();await begin()}
+function download(){const d=latest,r=d.report;const t=[`# Interview report: ${d.name}`,`${d.role} | ${d.mode} | ${d.date}`,`Overall: ${r.overall}/100${r.partial?' (partial)':''}`,...Object.entries(r.dimensions).map(([k,v])=>`- ${k}: ${v}/10`),'',...r.questions.map(q=>`## ${q.question}\nAnswer: ${q.answer}\nScore: ${q.score}/10\n${q.feedback||''}`),'','Practice feedback only, not a hiring decision.'].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/markdown'}));a.download='interview-report.md';a.click()}
+async function wipe(){if(sid)await api('/api/delete',{session:sid});resetAll()}
+function resetAll(){closeVideo();sessionStorage.removeItem('interviewSession');sid=null;latest=null;$('typingIndicator').hidden=true;$('setup').hidden=false;$('analysis').hidden=true;$('room').hidden=true;$('out').hidden=true;$('err').textContent=''}
+async function logout(){const button=$('logoutButton');button.disabled=true;try{await api('/api/auth/logout',{});sessionStorage.removeItem('interviewSession');window.location.assign('/')}catch(e){$('err').textContent=e.message;button.disabled=false}}
+async function restoreSession(){const previous=sessionStorage.getItem('interviewSession');if(!previous)return;try{const d=await api('/api/session',{session:previous});sid=d.session;latest=d;$('setup').hidden=true;if(!d.started){renderAnalysis(d);$('analysis').hidden=false}else if(d.question){$('analysis').hidden=true;await show(d)}else{renderReport(d);$('out').hidden=false}}catch(e){sessionStorage.removeItem('interviewSession');$('err').textContent='Your previous interview session is no longer available. Start a new one.'}}
+async function initializeDashboard(){try{const response=await fetch('/api/auth/session',{credentials:'same-origin'});if(!response.ok){window.location.replace('/login?expired=1');return}const account=await response.json();$('accountName').textContent=account.name;$('accountAvatar').textContent=(account.name||'A').trim().charAt(0).toUpperCase();$('accountMode').textContent=account.is_demo?'DEMO ACCOUNT':'Member account';$('accountMode').classList.toggle('demo-mode',account.is_demo);$('accountEmail').textContent=account.email||'Temporary demo session';$('logoutButton').textContent=account.is_demo?'Exit demo':'Log out';await restoreSession()}catch(e){window.location.replace('/login?expired=1')}}
+$('accountToggle').addEventListener('click',()=>{const menu=$('accountMenu');menu.hidden=!menu.hidden;$('accountToggle').setAttribute('aria-expanded',String(!menu.hidden))});
+document.addEventListener('click',event=>{if(!event.target.closest('.account')){$('accountMenu').hidden=true;$('accountToggle').setAttribute('aria-expanded','false')}});
+initializeDashboard();
+</script></body></html>

@@ -12,21 +12,21 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from backend.config import settings
-from backend.modules.interview.engine import Interview
-from backend.modules.job.analyzer import analyze_job
-from backend.modules.job.intelligence import analyze_role
-from backend.modules.resume.analyzer import analyze_resume
-from backend.modules.security.auth import (
+from config import settings
+from modules.interview.engine import Interview
+from modules.job.analyzer import analyze_job
+from modules.job.intelligence import analyze_role
+from modules.resume.analyzer import analyze_resume
+from modules.security.auth import (
     COOKIE_NAME,
     SESSION_TTL_SECONDS,
     AuthError,
     AuthStore,
 )
-from backend.modules.security.events import security_log, summarize
-from backend.modules.security.files import extract_text
-from backend.modules.skills.gap import analyze_gap
-from backend.modules import video
+from modules.security.events import security_log, summarize
+from modules.security.files import extract_text
+from modules.skills.gap import analyze_gap
+from modules import video
 
 SESSIONS, HITS, AUTH_HITS = {}, deque(), {}
 PAGE = Path(__file__).with_name("index.html")

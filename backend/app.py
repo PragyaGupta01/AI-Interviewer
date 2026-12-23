@@ -1,4 +1,7 @@
 """Dashboard and JSON API on the standard library. Run: python -m backend.app"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import base64
 import json
 import secrets
